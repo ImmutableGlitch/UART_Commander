@@ -4,6 +4,7 @@ using System.Threading;
 using System.IO.Ports;
 using System.Management;
 using System.Text.RegularExpressions;
+using System.Collections.Generic;
 
 namespace STM32_UART_Command_Parser
 {
@@ -11,12 +12,14 @@ namespace STM32_UART_Command_Parser
     {
         static string _deviceHardwareID = @"FTDIBUS\COMPORT&VID_0403&PID_6001";
         static string _devicePortName;
-        static bool _isConnected = false;
         static SerialPort _serialPort = null;
         static SerialDevice _instance;
+        private List<IDataObserver> _observers;
 
-        private SerialDevice() { }
-
+        private SerialDevice()
+        {
+            _observers = new List<IDataObserver>();
+        }
 
         public static SerialDevice Instance
         {
@@ -37,18 +40,65 @@ namespace STM32_UART_Command_Parser
 
         public bool IsConnected
         {
-            get => _isConnected;
-            set
+            get => _serialPort != null && _serialPort.IsOpen;
+        }
+
+        /// <summary>
+        /// Start connection with serial port
+        /// </summary>
+        public void Start()
+        {
+            if (!IsConnected)
             {
-                if (value == false && _isConnected) // if no longer connected
+                if (FindDevice())
                 {
-                    Console.WriteLine($"[{_devicePortName}] DISCONNECTED...\n\n");
+                    ConnectToDevice();
                 }
-                _isConnected = value;
             }
         }
 
-        public bool FindDevice()
+        /// <summary>
+        /// Stop connection with serial port
+        /// </summary>
+        public void Stop()
+        {
+            if (_serialPort != null)
+            {
+                try
+                {
+                    _serialPort.DataReceived -= SerialDevice_DataReceived;
+                    _serialPort?.Close(); //closes and disposes
+                    Thread.Sleep(1000);
+                    _serialPort = null;
+                    Console.WriteLine($"[{_devicePortName}] DISCONNECTED...\n\n");
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine($"Error closing the serial device. {ex.Message}");
+                }
+            }
+        }
+
+        public void RegisterObserver(IDataObserver observer) => _observers?.Add(observer);
+
+        public void UnregisterObserver(IDataObserver observer) => _observers?.Remove(observer);
+
+        private void NotifyObservers(string data)
+        {
+            if (_observers.Count > 0)
+            {
+                foreach (var observer in _observers)
+                {
+                    observer?.OnDataReceived(data);
+                }
+            }
+            else
+            {
+                Console.WriteLine($"[SerialDevice] Data Received: {data}");
+            }
+        }
+
+        private bool FindDevice()
         {
             bool isFound = false;
 
@@ -76,13 +126,13 @@ namespace STM32_UART_Command_Parser
             catch (Exception ex)
             {
                 Console.WriteLine($"Error finding device: {ex.Message}");
-                DeviceCleanup();
+                Stop();
             }
 
             return isFound;
         }
 
-        public void ConnectToDevice()
+        private void ConnectToDevice()
         {
             try
             {
@@ -91,52 +141,33 @@ namespace STM32_UART_Command_Parser
                 _serialPort.ErrorReceived += SerialDevice_ErrorReceived;
                 _serialPort.Open();
                 Console.WriteLine($"[{_devicePortName}] CONNECTED...");
-                IsConnected = true;
             }
             catch (Exception ex)
             {
                 Console.WriteLine($"Failed to connect to serial device: {ex.Message}");
-                DeviceCleanup();
+                Stop();
             }
         }
 
-        public void SerialDevice_ErrorReceived(object sender, SerialErrorReceivedEventArgs e)
+        private void SerialDevice_ErrorReceived(object sender, SerialErrorReceivedEventArgs e)
         {
             Console.WriteLine($"Serial Error Received: {e.EventType}");
         }
 
-        public void SerialDevice_DataReceived(object sender, SerialDataReceivedEventArgs e)
+        private void SerialDevice_DataReceived(object sender, SerialDataReceivedEventArgs e)
         {
             try
             {
                 var serialPort = sender as SerialPort;
-                Console.WriteLine(serialPort.ReadLine());
+                string data = serialPort.ReadLine();
+                NotifyObservers(data.Trim());
             }
             catch (Exception ex)
             {
                 Console.WriteLine($"Error receiving serial data: {ex.Message}");
-                DeviceCleanup();
+                Stop();
             }
         }
 
-        public void DeviceCleanup()
-        {
-            if (_serialPort != null)
-            {
-                try
-                {
-                    _serialPort.DataReceived -= SerialDevice_DataReceived;
-                    Thread.Sleep(1000);
-                    _serialPort?.Dispose();
-                    Thread.Sleep(500);
-                    _serialPort?.Close();
-                    _serialPort = null;
-                }
-                catch (Exception ex)
-                {
-                    Console.WriteLine($"Error closing the serial device. {ex.Message}");
-                }
-            }
-        }
     }
 }
