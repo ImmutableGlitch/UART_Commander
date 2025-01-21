@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Threading;
 
-namespace STM32_UART_Parser
+namespace STM32_UART_Command_Parser
 {
     class Program
     {

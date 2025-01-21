@@ -6,8 +6,8 @@
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
     <ProjectGuid>{1981A67A-12F0-4F50-B889-6F576B414CBD}</ProjectGuid>
     <OutputType>Exe</OutputType>
-    <RootNamespace>STM32_UART_Parser</RootNamespace>
-    <AssemblyName>STM32_UART_Parser</AssemblyName>
+    <RootNamespace>STM32_UART_Command_Parser</RootNamespace>
+    <AssemblyName>STM32_UART_Command_Parser</AssemblyName>
     <TargetFrameworkVersion>v4.6</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>

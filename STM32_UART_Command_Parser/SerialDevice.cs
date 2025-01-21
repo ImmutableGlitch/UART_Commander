@@ -5,7 +5,7 @@ using System.IO.Ports;
 using System.Management;
 using System.Text.RegularExpressions;
 
-namespace STM32_UART_Parser
+namespace STM32_UART_Command_Parser
 {
     public class SerialDevice
     {
