@@ -140,7 +140,7 @@ namespace STM32_UART_Command_Parser
                 _serialPort.DataReceived += SerialDevice_DataReceived;
                 _serialPort.ErrorReceived += SerialDevice_ErrorReceived;
                 _serialPort.Open();
-                Console.WriteLine($"[{_devicePortName}] CONNECTED...");
+                Console.WriteLine($"[{_devicePortName}] CONNECTED...\n\n");
             }
             catch (Exception ex)
             {

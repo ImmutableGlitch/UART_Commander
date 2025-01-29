@@ -5,22 +5,24 @@ namespace STM32_UART_Command_Parser.Profiles
 {
     public abstract class BaseProfile : IDataObserver
     {
-        private ICommand _command;
+        protected ICommand _command;
 
-        //TODO: use constructor to populate the mapping by reading from config file
-        public abstract Dictionary<string, ICommand> CommandMapping { get; set; }
+        public string Name { get; }
 
-        public virtual void OnDataReceived(string data)
-        {
-            //TODO: launch this in new task
-            ProcessCommand(data);
-        }
+        public Dictionary<string, ICommand> CommandMapping;
+
+        protected BaseProfile(string name) => Name = name;
+
+        public abstract void OnDataReceived(string data);
 
         protected virtual void ProcessCommand(string data)
         {
-            if (CommandMapping.TryGetValue(data, out _command))
+            if (CommandMapping != null)
             {
-                _command.Execute(data);
+                if (CommandMapping.TryGetValue(data, out _command))
+                {
+                    _command.Execute(data);
+                }
             }
         }
     }

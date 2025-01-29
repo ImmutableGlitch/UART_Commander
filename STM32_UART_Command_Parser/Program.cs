@@ -13,12 +13,15 @@ namespace STM32_UART_Command_Parser
         {
             Console.WriteLine("[STM32 UART Parser]\nPress any key to exit...\n\n");
 
-            //BaseProfile profile = new BtnMatrixProfile();
-            BaseProfile profile = new DataLoggerProfile();
-            serialDevice.RegisterObserver(profile);
+            var pm = new ProfileManager();
+            pm.LoadProfiles();
+            //pm.SwitchProfile(pm.ProfileList[2]);
+
+            serialDevice.RegisterObserver(pm);
 
             var timer = new Timer(ConnectionWatchdog, null, 0, connectionInterval);
 
+            // TODO: provide profile switching with stdin
             Console.ReadKey();
             timer.Dispose();
             serialDevice.Stop();

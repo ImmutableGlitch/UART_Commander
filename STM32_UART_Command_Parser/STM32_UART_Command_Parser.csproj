@@ -45,14 +45,16 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Profiles\BtnMatrixProfile.cs" />
+    <Compile Include="Profiles\TestProfile.cs" />
     <Compile Include="Commands\CommandLaunch.cs" />
     <Compile Include="Commands\CommandMsgBox.cs" />
     <Compile Include="Commands\CommandPrint.cs" />
     <Compile Include="Profiles\BaseProfile.cs" />
+    <Compile Include="Profiles\CommandProfile.cs" />
     <Compile Include="Profiles\DataLoggerProfile.cs" />
     <Compile Include="Commands\ICommand.cs" />
     <Compile Include="IDataObserver.cs" />
+    <Compile Include="Profiles\ProfileManager.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="SerialDevice.cs" />

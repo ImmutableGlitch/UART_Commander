@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<profiles>
+    <profile name="Demo">
+        <key name="1_toggled">LAUNCH "notepad.exe"</key>
+        <key name="2_toggled">LAUNCH "calc.exe"</key>
+        <key name="3_toggled">LAUNCH "mspaint.exe"</key>
+        <key name="4_toggled">LAUNCH "explorer.exe"</key>
+        <key name="5_toggled">LAUNCH nircmd.exe regedit "HKLM\Software\Microsoft\Windows\CurrentVersion" "CommonFilesDir"</key>
+        <key name="6_toggled">MSGBOX Testing</key>
+        <key name="7_toggled">PRINT Hello World!</key>
+        <key name="8_toggled">PRINT</key>
+        <key name="9_toggled">PRINT</key>
+        <key name="0_toggled">PRINT</key>
+        <key name="Action2_toggled">PRINT</key>
+        <key name="Action1_toggled">PRINT</key>
+    </profile>
+
+    <profile name="MusicPlayer">
+        <key name="Play/Pause">LAUNCH "C:\Program Files (x86)\foobar2000\foobar2000.exe" "/playpause"</key>
+        <key name="Next">LAUNCH "C:\Program Files (x86)\foobar2000\foobar2000.exe" "/next"</key>
+        <key name="Previous">LAUNCH "C:\Program Files (x86)\foobar2000\foobar2000.exe" "/prev"</key>
+        <key name="VolumeUp">LAUNCH "C:\Program Files (x86)\foobar2000\foobar2000.exe" "/command:Up"</key>
+        <key name="VolumeDown">LAUNCH "C:\Program Files (x86)\foobar2000\foobar2000.exe" "/command:Down"</key>
+    </profile>
+</profiles>

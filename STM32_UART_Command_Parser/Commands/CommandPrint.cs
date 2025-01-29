@@ -10,16 +10,11 @@ namespace STM32_UART_Command_Parser.Commands
         {
             _message = message;
         }
+
         public void Execute(string data = null)
         {
-            if (_message == null)
-            {
-                Console.WriteLine(data);
-            }
-            else
-            {
-                Console.WriteLine(_message);
-            }
+            if (_message == null) Console.WriteLine(data);
+            else Console.WriteLine(_message);
         }
     }
 }

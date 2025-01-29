@@ -3,11 +3,9 @@ using STM32_UART_Command_Parser.Commands;
 
 namespace STM32_UART_Command_Parser.Profiles
 {
-    class BtnMatrixProfile : BaseProfile
+    class TestProfile : BaseProfile
     {
-        public override Dictionary<string, ICommand> CommandMapping { get; set; }
-
-        public BtnMatrixProfile()
+        public TestProfile(string name) : base(name)
         {
             CommandMapping = new Dictionary<string, ICommand>();
 
@@ -23,6 +21,11 @@ namespace STM32_UART_Command_Parser.Profiles
             CommandMapping.Add("0_toggled", new CommandPrint());
             CommandMapping.Add("Action1_toggled", new CommandPrint("Hello World!"));
             CommandMapping.Add("Action2_toggled", new CommandMsgBox());
+        }
+
+        public override void OnDataReceived(string data)
+        {
+            ProcessCommand(data);
         }
     }
 }
